@@ -63,8 +63,8 @@ test("README tool counts match reality", async () => {
   const writes = definitions.filter(t => !t.annotations.readOnlyHint).map(t => t.name);
   const reads = tools.filter((t) => !writes.includes(t));
 
-  assert.equal(reads.length, 25, "read tool count changed, update the README");
-  assert.equal(writes.length, 21, "write tool count changed, update the README");
+  assert.equal(reads.length, 30, "read tool count changed, update the README");
+  assert.equal(writes.length, 26, "write tool count changed, update the README");
   assert.equal(resources.length, 1, "resource count changed, update the README");
 
   assert.match(README, new RegExp(`\\*\\*${reads.length} read tools\\*\\*`));

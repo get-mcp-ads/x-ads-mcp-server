@@ -4,7 +4,33 @@ export { X_ADS_MCP_URL };
 export type XAdsResult = { content: { type: "text"; text: string }[]; isError?: boolean };
 export type XAdsAccount = { id: string; name?: string; currency?: string; timezone?: string };
 export class XAdsError extends Error {
-  constructor(message: string, readonly status?: number) { super(message); this.name = "XAdsError"; }
+  constructor(message: string, readonly status?: number, readonly retryAfterSeconds?: number) { super(message); this.name = "XAdsError"; }
+}
+
+/** Without a header, X's 15-minute rate windows are waited on in one-minute steps. */
+const X_RATE_DEFAULT_SECONDS = 60;
+/**
+ * Seconds until X accepts this request again: x-rate-limit-reset (UTC epoch seconds) or
+ * retry-after (seconds or HTTP date), the later of the two, bounded to 5 seconds..1 hour.
+ */
+export function xRetryAfterSeconds(headers?: Headers | null, now = Date.now()): number {
+  const after = headers?.get("retry-after")?.trim(), reset = headers?.get("x-rate-limit-reset")?.trim();
+  const waits = [
+    after ? (/^\d+$/.test(after) ? Number(after) : (Date.parse(after) - now) / 1000) : NaN,
+    reset && /^\d+$/.test(reset) ? Number(reset) - now / 1000 : NaN,
+  ].filter(Number.isFinite);
+  return Math.min(3600, Math.max(5, Math.ceil(waits.length ? Math.max(...waits) : X_RATE_DEFAULT_SECONDS)));
+}
+/**
+ * X answers HTTP 429 to a request over its rate limit before applying any of it: the write is
+ * conclusively not applied and the same request can be sent again after the delay.
+ */
+export function xRateLimited(retryAfterSeconds = X_RATE_DEFAULT_SECONDS, now = Date.now()): XAdsResult {
+  const retryAt = new Date(now + retryAfterSeconds * 1000).toISOString();
+  return {
+    isError: true,
+    content: [{ type: "text", text: JSON.stringify({ applied: false, outcome: "rate_limited", retryAt, retrySafe: true, error: `X refused this request for its rate limit (HTTP 429); nothing was created or changed. Send the same request again after ${retryAt}.` }) }],
+  };
 }
 
 export class XAdsClient {
@@ -23,7 +49,8 @@ export class XAdsClient {
       throw new XAdsError(response.status === 401 ? "X Ads authorization expired or was revoked. Provide a renewed X user access token."
         : response.status === 403 ? "X denied this action. Check Ads Project access and the account's permissions."
         : response.status === 429 ? "X Ads rate limit reached. Wait before retrying."
-        : `X Ads returned HTTP ${response.status}. For writes, verify the outcome before retrying.`, response.status);
+        : `X Ads returned HTTP ${response.status}. For writes, verify the outcome before retrying.`, response.status,
+        response.status === 429 ? xRetryAfterSeconds(response.headers) : undefined);
     }
     const reader = response.body?.getReader();
     if (!reader) throw new XAdsError("Empty X Ads response.");

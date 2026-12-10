@@ -1698,5 +1698,120 @@
     },
     "name": "update_web_event_tag",
     "write": true
+  },
+  {
+    "description": "List the custom audiences of an ads account, with their type, size and whether X can target them (targetable, reasons_not_targetable)",
+    "inputSchema": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of records to return per page (1-1000).",
+          "type": "integer"
+        },
+        "cursor": {
+          "description": "Pagination cursor from a previous response.",
+          "type": "string"
+        },
+        "custom_audience_ids": {
+          "description": "Comma-separated custom audience IDs to fetch specific records (max 200).",
+          "type": "string"
+        },
+        "q": {
+          "description": "Case-insensitive name prefix (1-255 characters).",
+          "type": "string"
+        },
+        "with_deleted": {
+          "description": "Include deleted custom audiences (default false).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "account_id"
+      ],
+      "type": "object"
+    },
+    "name": "list_custom_audiences",
+    "write": false
+  },
+  {
+    "description": "Get a single custom audience by ID, with its type, size and whether X can target it",
+    "inputSchema": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "custom_audience_id": {
+          "description": "Custom audience ID belonging to the selected X Ads account.",
+          "type": "string"
+        },
+        "with_deleted": {
+          "description": "Include the audience even if deleted (default false).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "account_id",
+        "custom_audience_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_custom_audience",
+    "write": false
+  },
+  {
+    "description": "List the line items and campaigns that target a custom audience",
+    "inputSchema": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "custom_audience_id": {
+          "description": "Custom audience ID belonging to the selected X Ads account.",
+          "type": "string"
+        },
+        "cursor": {
+          "description": "Pagination cursor from a previous response.",
+          "type": "string"
+        },
+        "with_active": {
+          "description": "False also includes line items that cannot serve (default true).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "account_id",
+        "custom_audience_id"
+      ],
+      "type": "object"
+    },
+    "name": "list_custom_audience_targeted",
+    "write": false
+  },
+  {
+    "description": "Create an empty customer list (CRM) custom audience in an ads account. Add hashed members with x_ads_update_custom_audience_users. Target it with add_targeting_criterion CUSTOM_AUDIENCE (operator_type NE excludes) once X marks it targetable",
+    "inputSchema": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "description": {
+          "description": "Optional audience description.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Audience name, unique in the account.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "account_id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "create_custom_audience",
+    "write": true
   }
 ]
