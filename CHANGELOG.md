@@ -11,6 +11,7 @@
 - `x_ads_get_media_upload_status` adds `ready` and `failed`. Images need no processing.
 - Write previews name the effect: deletions are permanent, activations can spend.
 - Declare the X Ads API and X API v2 user endpoints in `src/hosts.ts`.
+- Update the lockfile to `hono` 4.13.24, `@hono/node-server` 2.1.11 and `cross-spawn` 7.1.2, which fix the advisories GHSA-ghv9-86vm-4v8m, GHSA-jpvv-r467-5p4w and GHSA-4m76-xfj5-7975 among others. `npm audit --omit=dev` reports no vulnerability again.
 
 ## 1.1.2 - 2026-11-08 - Maintainer metadata update
 - List the getmcpads team as maintainer in `package.json`, the README and `SOURCE_SYNC.md`.
