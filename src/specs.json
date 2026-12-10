@@ -90,7 +90,7 @@
     "write": false
   },
   {
-    "description": "Create a campaign in an ads account. The campaign is ALWAYS created with entity_status PAUSED \u2014 it cannot serve or spend until explicitly activated with activate_campaign. Campaigns are always created with budget_optimization LINE_ITEM (the only mode ads-api still supports), so budgets are NOT set here: set daily_budget_amount_local_micro on each line item via create_line_item. Schedule (start_time/end_time) and pacing (standard_delivery) also live on line items, not campaigns, in ads-api v12.",
+    "description": "Create a campaign in an ads account. The campaign is ALWAYS created with entity_status PAUSED: it cannot serve or spend until explicitly activated with activate_campaign. Campaigns are always created with budget_optimization LINE_ITEM (the only mode ads-api still supports), so budgets are NOT set here: set daily_budget_amount_local_micro on each line item via create_line_item. Schedule (start_time/end_time) and pacing (standard_delivery) also live on line items, not campaigns, in ads-api v12.",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -144,7 +144,7 @@
     "write": false
   },
   {
-    "description": "Rename a campaign or pause it (entity_status=PAUSED). This tool can pause but CANNOT activate \u2014 use activate_campaign to make a campaign eligible to spend. Budgets and schedule live on line items in ads-api v12: use update_line_item to change them.",
+    "description": "Rename a campaign or pause it (entity_status=PAUSED). This tool can pause but CANNOT activate. Use activate_campaign to make a campaign eligible to spend. Budgets and schedule live on line items in ads-api v12: use update_line_item to change them.",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -303,7 +303,7 @@
     "write": false
   },
   {
-    "description": "Create a line item (ad group) under a campaign. The line item is ALWAYS created with entity_status PAUSED \u2014 it cannot serve or spend until explicitly activated with activate_line_item. For website conversion campaigns, set goal=WEBSITE_CONVERSIONS and primary_web_event_tag to a web event tag (pixel) id from list_web_event_tags.",
+    "description": "Create a line item (ad group) under a campaign. The line item is ALWAYS created with entity_status PAUSED: it cannot serve or spend until explicitly activated with activate_line_item. For website conversion campaigns, set goal=WEBSITE_CONVERSIONS and primary_web_event_tag to a web event tag (pixel) id from list_web_event_tags.",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -662,7 +662,7 @@
     "write": false
   },
   {
-    "description": "Attach post(s) to a line item as its ad creative(s). Promoted posts have no entity_status of their own \u2014 they cannot serve while the parent line item or campaign is paused. The response carries each post's approval_status (ads enter review before serving).",
+    "description": "Attach post(s) to a line item as its ad creative(s). Promoted posts have no entity_status of their own, so they cannot serve while the parent line item or campaign is paused. The response carries each post's approval_status (ads enter review before serving).",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -737,7 +737,7 @@
     "write": false
   },
   {
-    "description": "Add one targeting criterion to a line item (call once per criterion). A line item with no criteria serves broad \u2014 that is allowed, not an error.",
+    "description": "Add one targeting criterion to a line item (call once per criterion). A line item with no criteria serves broad, which is allowed, not an error.",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -798,7 +798,7 @@
     "write": true
   },
   {
-    "description": "Compose a promoted-only (\"nullcasted\") post to use as an ad creative. The post never appears on the author's profile or followers' timelines and spends nothing by itself \u2014 attach it to a line item with promote_post.",
+    "description": "Compose a promoted-only (\"nullcasted\") post to use as an ad creative. The post never appears on the author's profile or followers' timelines and spends nothing by itself. Attach it to a line item with promote_post.",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -1257,7 +1257,7 @@
     "write": false
   },
   {
-    "description": "Create a card from a JSON components payload. Cards are immutable through this API (there is no update tool) \u2014 to change a card, create a new one and promote a new post that uses the new card_uri.",
+    "description": "Create a card from a JSON components payload. Cards are immutable through this API (there is no update tool). To change a card, create a new one and promote a new post that uses the new card_uri.",
     "inputSchema": {
       "properties": {
         "account_id": {
@@ -1290,7 +1290,7 @@
     "write": true
   },
   {
-    "description": "Delete a card from an ads account. Deleting a card that a live promoted post references leaves that post's card dangling (posts are immutable) \u2014 to swap a live ad's card, create the new card, create a new ad post with its card_uri, promote it, then pause the old ad before deleting the old card.",
+    "description": "Delete a card from an ads account. Deleting a card that a live promoted post references leaves that post's card dangling (posts are immutable). To swap a live ad's card, create the new card, create a new ad post with its card_uri, promote it, then pause the old ad before deleting the old card.",
     "inputSchema": {
       "properties": {
         "account_id": {
