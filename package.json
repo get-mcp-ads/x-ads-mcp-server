@@ -1,8 +1,8 @@
 {
   "name": "@getmcpads/x-ads-mcp-server",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "mcpName": "com.getmcpads/x-ads",
-  "description": "X Ads MCP server: 25 read tools, 21 opt-in preview-first writes.",
+  "description": "X Ads MCP server: 30 read tools, 26 opt-in preview-first writes.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",

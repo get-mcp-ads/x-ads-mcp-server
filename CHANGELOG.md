@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 - 2026-12-10 - Audiences, deletions, promotable users and conclusive refusals
+- Add `x_ads_list_custom_audiences`, `x_ads_get_custom_audience` and `x_ads_list_custom_audience_targeted`, read through X's official Ads MCP.
+- Add `x_ads_create_custom_audience` and `x_ads_update_custom_audience_users`: create an empty customer list, then add or remove up to 2,500 people per batch from plain emails and phones, hashed with SHA-256 before any request, or from digests. Raw values are never sent, returned or logged.
+- Add `x_ads_delete_campaign`, `x_ads_delete_line_item` and `x_ads_delete_promoted_post`. Each reads the entity in the configured account first, previews it and deletes only with `confirm: true`. A 403 from X says to delete it in X Ads Manager instead.
+- Add `x_ads_list_promotable_users` (the `as_user_id` and `FOLLOWERS_OF_USER` values of the account) and `x_ads_lookup_users` (handles to user IDs, with `users.read` and `tweet.read`).
+- A write X refuses with its own validation error now answers `outcome: "rejected"`. An HTTP 429 or a rate-limit refusal relayed by X answers `outcome: "rate_limited"` with `retryAt`. Neither applied anything.
+- `x_ads_list_funding_instruments` flags X's placeholder instrument that has no payment method with `payment_method_missing: true` and a warning: campaigns billed to it read as running and deliver nothing.
+- `x_ads_upload_media` takes images up to 5 MB, GIFs up to 15 MB and MP4 videos up to 16 MiB, sends 4 MiB segments, uses X's `amplify_video` category for ad videos and answers a first-request 429 as rate limited. Very large base64 inputs no longer overflow the validator.
+- `x_ads_get_media_upload_status` adds `ready` and `failed`. Images need no processing.
+- Write previews name the effect: deletions are permanent, activations can spend.
+- Declare the X Ads API and X API v2 user endpoints in `src/hosts.ts`.
+
 ## 1.1.2 - 2026-11-08 - Maintainer metadata update
 - List the getmcpads team as maintainer in `package.json`, the README and `SOURCE_SYNC.md`.
 - No change to tools, parameters, descriptions or runtime behaviour.
